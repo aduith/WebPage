@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craddle Stories</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="./Images/craddle.png">
+    <style>
+        :root {
+            --pink-primary: #fbaf52;
+            --pink-secondary: #fbaf52;
+            --pink-light: #fbaf52;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            background-image: url(Images/mainbg.jepg.jpg);
+        }
+
+        .navbar {
+            background-color: var(--pink-primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--white) !important;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--white) !important;
+            opacity: 0.8;
+        }
+
+        .btn-login {
+            background-color: var(--white);
+            color: var(--pink-secondary) !important;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 600;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--white);
+        }
+
+        .btn-login:hover {
+            background-color: transparent;
+            color: var(--white) !important;
+        }
+
+        .btn-signup {
+            background-color: var(--pink-secondary);
+            color: var(--white) !important;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 600;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--white);
+        }
+
+        .btn-signup:hover {
+            background-color: var(--white);
+            color: var(--pink-secondary) !important;
+        }
+
+        .main-content {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .main-content h1 {
+            color: var(--pink-secondary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .main-content p {
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-nav {
+                background-color: var(--pink-light);
+                padding: 15px;
+                border-radius: 10px;
+                margin-top: 15px;
+            }
+
+            .btn-login,
+            .btn-signup {
+                margin: 10px 0;
+                display: block;
+                text-align: center;
+            }
+
+            .main-banner {
+                padding: 60px 0;
+            }
+
+            .card {
+                border: none;
+                transition: transform 0.3s ease;
+            }
+
+            .card:hover {
+                transform: translateY(-5px);
+            }
+
+            .highlight {
+                font-weight: 700;
+            }
+
+            @media (max-width: 768px) {
+                .card {
+                    margin: 0 auto;
+                    max-width: 100%;
+                }
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-container">
+                    <img src="../Images/craddle.png" alt="Logo" width="30" height="30" class="me-2">
+                    <span>Craddle Stories</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-login" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-signup" href="signup.html">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <br /> <br />
+    <!-- Main Content -->
+    <!-- Main Section -->
+    <div class="container">
+        <div class="row">
+            <!-- Left-aligned Card -->
+            <div class="col-md-6">
+                <div class="card p-4 shadow" style="background-color: var(--pink-light); border-radius: 15px;">
+                    <h1 class="card-title"><b>Find <span class="highlight"
+                                style="color: var(--white);">your</span><br>perfect sitter</h1>
+                    <div class="card-body p-0 mt-4">
+                        <label class="form-label">I'm looking for...</label>
+                        <select class="form-select mb-3">
+                            <option selected>Child care</option>
+                            <option>Pet care</option>
+                            <option>Senior care</option>
+                        </select>
+                        <button class="btn btn-signup w-100 mb-2" data-bs-toggle="modal" data-bs-target="#loginAlert">
+                            SEARCH
+                        </button>
+                        <button class="btn btn-signup w-100 mb-2" data-bs-toggle="modal" data-bs-target="#sitterModal">
+                            I'M A SITTER
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SITTER MODAL -->
+    <div class="modal fade" id="sitterModal" tabindex="-1" aria-labelledby="sitterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="sitterModalLabel" style="color: var(--pink-secondary);">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Login Required
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <p class="lead">Please login to continue</p>
+                    <i class="bi bi-person-check-fill" style="font-size: 2.5rem; color: var(--pink-secondary);"></i>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <a href="loginSitter.html" class="btn btn-login me-3">Login</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN POP-UP -->
+    <div class="modal fade" id="loginAlert" tabindex="-1" aria-labelledby="loginAlertLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-danger" id="loginAlertLabel"><i
+                            class="bi bi-exclamation-triangle-fill me-2"></i>Login Required</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <p class="lead">Please login to continue your search.</p>
+                    <i class="bi bi-person-check-fill text-danger" style="font-size: 2.5rem;"></i>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <a href="login.html" class="btn btn-login me-3">Go to Login</a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <!-- Company Info -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-uppercase mb-4" style="color: var(--pink-light);">Craddle Stories</h5>
+                    <p>Connecting families with trusted caregivers since 2023.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-2"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-2 mb-4">
+                    <h5 class="text-uppercase mb-4" style="color: var(--pink-light);">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Services</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-md-2 mb-4">
+                    <h5 class="text-uppercase mb-4" style="color: var(--pink-light);">Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Child Care</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Pet Care</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Senior Care</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Special Needs</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Tutoring</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-uppercase mb-4" style="color: var(--pink-light);">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> 123 Craddle Street, Careville</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2"></i> (123) 456-7890</li>
+                        <li class="mb-2"><i class="bi bi-envelope me-2"></i> info@craddlebrand.com</li>
+                    </ul>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-light btn-sm">Subscribe to Newsletter</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+            <!-- Copyright -->
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small mb-0">&copy; 2023 Craddle Stories. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small mb-0">
+                        <a href="#" class="text-white text-decoration-none">Privacy Policy</a> |
+                        <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

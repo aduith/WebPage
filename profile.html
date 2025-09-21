@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Craddle Stories</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../Images/craddle.png">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #fbaf52;
+            --secondary-color: #fbaf52;
+            --light-color: #fff8f0;
+            --white: #ffffff;
+            --dark-color: #2c2c2c;
+            --text-color: #333333;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--white) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            fill: var(--white);
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 0.75rem;
+        }
+
+        .btn-login {
+            background-color: var(--white);
+            color: var(--primary-color) !important;
+            border-radius: 2rem;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            margin-left: 1rem;
+            border: 2px solid var(--white);
+        }
+
+        .btn-login:hover {
+            background-color: transparent;
+            color: var(--white) !important;
+        }
+
+        /* Profile Styles */
+        .profile-container {
+            padding: 3rem 0;
+        }
+
+        .profile-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .profile-card-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            margin: -70px auto 1rem;
+            display: block;
+            background-color: var(--light-color);
+        }
+
+        .profile-card-body {
+            padding: 2rem;
+            background-color: var(--white);
+        }
+
+        .profile-detail {
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-detail h5 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .profile-detail p {
+            margin-bottom: 0;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-edit {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(251, 175, 82, 0.3);
+        }
+
+        .services-badge {
+            display: inline-block;
+            background-color: rgba(251, 175, 82, 0.2);
+            color: var(--primary-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 2rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 0;
+        }
+
+        .footer-heading {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            margin-right: 0.75rem;
+        }
+
+        .newsletter-btn {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .profile-container {
+                padding: 2rem 0;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../Images/craddle.png" alt="Logo" width="30" height="30" class="me-2">
+                Craddle Stories
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./sitterAccount.html"><i class="fas fa-home me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bookings.html"><i class="fas fa-calendar-check me-1"></i> Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="payments.html"><i class="fas fa-wallet me-1"></i> Payments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html"><i class="fas fa-user me-1"></i> Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-login" href="index.html"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="profile-container">
+        <div class="container">
+            <div class="profile-header">
+                <h2>My Profile</h2>
+                <a href="#" class="btn btn-edit"><i class="fas fa-edit me-1"></i> Edit Profile</a>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h4>Sarah Johnson</h4>
+                            <p>Professional Child Care Provider</p>
+                        </div>
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Profile Photo"
+                            class="profile-avatar">
+                        <div class="profile-card-body text-center">
+                            <div class="mb-4">
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <div class="d-flex justify-content-center mb-3">
+                                <a href="#" class="social-icon mx-1"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon mx-1"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon mx-1"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-icon mx-1"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                            <p>Experienced child care provider with 5+ years of experience caring for children of all
+                                ages.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h4>Bank Details</h4>
+                        </div>
+                        <div class="profile-card-body">
+                            <div class="profile-detail">
+                                <h5>Account Holder</h5>
+                                <p>Sarah Johnson</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Bank Name</h5>
+                                <p>HDFC Bank</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Account Number</h5>
+                                <p>XXXX-XXXX-7890</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>IFSC Code</h5>
+                                <p>HDFC0001234</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h4>Personal Information</h4>
+                        </div>
+                        <div class="profile-card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="profile-detail">
+                                        <h5>First Name</h5>
+                                        <p>Sarah</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="profile-detail">
+                                        <h5>Last Name</h5>
+                                        <p>Johnson</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Email Address</h5>
+                                <p>sarah.johnson@example.com</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Phone Number</h5>
+                                <p>+91 98765 43210</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Location</h5>
+                                <p>Bangalore, India</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Date of Birth</h5>
+                                <p>15 March 1990</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h4>Professional Information</h4>
+                        </div>
+                        <div class="profile-card-body">
+                            <div class="profile-detail">
+                                <h5>Years of Experience</h5>
+                                <p>5+ years</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Hourly Rate</h5>
+                                <p>₹300/hour</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Services Offered</h5>
+                                <div>
+                                    <span class="services-badge">Child Care</span>
+                                    <span class="services-badge">Pet Care</span>
+                                    <span class="services-badge">Homework Help</span>
+                                </div>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>About Me</h5>
+                                <p>I am a passionate and experienced child care provider with a background in early
+                                    childhood education. I love working with children and helping them learn and grow in
+                                    a safe, nurturing environment. My approach focuses on creating engaging activities
+                                    while maintaining a structured routine.</p>
+                            </div>
+                            <div class="profile-detail">
+                                <h5>Certifications</h5>
+                                <p>Certified Child Care Professional (CCCP)<br>
+                                    First Aid & CPR Certified<br>
+                                    Early Childhood Education Diploma</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h4>Availability</h4>
+                        </div>
+                        <div class="profile-card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Day</th>
+                                            <th>Morning</th>
+                                            <th>Afternoon</th>
+                                            <th>Evening</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Monday</td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-times text-danger"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tuesday</td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wednesday</td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-times text-danger"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Thursday</td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Friday</td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-times text-danger"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Saturday</td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                            <td><i class="fas fa-check text-success"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sunday</td>
+                                            <td><i class="fas fa-times text-danger"></i></td>
+                                            <td><i class="fas fa-times text-danger"></i></td>
+                                            <td><i class="fas fa-times text-danger"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <!-- Company Info -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-heading">Craddle Stories</h5>
+                    <p>Connecting families with trusted caregivers since 2023. We provide premium care services with
+                        love and professionalism.</p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Home</a></li>
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Services</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-heading">Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Child Care</a></li>
+                        <li><a href="#" class="footer-link">Pet Care</a></li>
+                        <li><a href="#" class="footer-link">Senior Care</a></li>
+                        <li><a href="#" class="footer-link">Special Needs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-heading">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2" style="color: var(--primary-color);"></i>
+                            123 Craddle Street, Careville</li>
+                        <li class="mb-3"><i class="fas fa-phone me-2" style="color: var(--primary-color);"></i> (123)
+                            456-7890</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2" style="color: var(--primary-color);"></i>
+                            info@craddlestories.com</li>
+                    </ul>
+                    <div class="mt-4">
+                        <button class="btn btn-outline-light newsletter-btn">Subscribe to Newsletter</button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+            <!-- Copyright -->
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <p class="small copyright">&copy; 2023 Craddle Stories. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small copyright">
+                        <a href="#" class="text-decoration-none text-white-50 me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-white-50">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
